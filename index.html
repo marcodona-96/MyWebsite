@@ -4,12 +4,12 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Marco Donà — Portfolio</title>
-  <meta name="description" content="Breve descrizione di te e del tuo lavoro." />
+  <meta id="page-description" name="description" content="Il portfolio personale di Marco Donà: ingegneria, musica e progetti." />
   <link rel="stylesheet" href="styles.css" />
   <script src="script.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#main">Vai al contenuto</a>
+  <a class="skip-link" href="#main" data-i18n="skip">Vai al contenuto</a>
 
   <header class="site-header">
     <div class="container header-inner">
@@ -17,23 +17,30 @@
         <img src="assets/profile_picture.jpg" alt="Avatar" class="avatar" />
         <div>
           <h1 id="site-name">MARCO DONÀ</h1>
-          <p class="tagline">Engineer • Musician • Problem solver</p>
+          <p class="tagline" data-i18n="tagline">Engineer • Musician • Problem solver</p>
         </div>
       </div>
 
       <button class="nav-toggle" aria-controls="site-nav" aria-expanded="false">
-        <span class="sr-only">Apri menu</span>
+        <span class="sr-only" data-i18n="openMenu">Apri menu</span>
         ☰
       </button>
 
       <nav id="site-nav" class="site-nav">
         <ul>
-          <li><a href="#home">Home</a></li>
-          <li><a href="#about">Chi sono</a></li>
-          <li><a href="#projects">Progetti</a></li>
-          <li><a href="#contact">Contatti</a></li>
+          <li><a href="#home" data-i18n="nav.home">Home</a></li>
+          <li><a href="#about" data-i18n="nav.about">Chi sono</a></li>
+          <li><a href="#projects" data-i18n="nav.projects">Progetti</a></li>
+          <li><a href="#contact" data-i18n="nav.contact">Contatti</a></li>
         </ul>
       </nav>
+      <label class="language-picker">
+        <span data-i18n="languageLabel">Lingua</span>
+        <select id="language-select" aria-label="Lingua" data-i18n-aria-label="languageLabel">
+          <option value="it">Italiano</option>
+          <option value="en">English</option>
+        </select>
+      </label>
     </div>
   </header>
 
@@ -41,22 +48,22 @@
     <section id="home" class="hero">
       <div class="container hero-inner">
         <div class="hero-text">
-          <h2>Ciao — io sono <span id="hero-name">Marco</span></h2>
-          <p>Ingegnere quando serve, appassionato di tecnologia e musica quando posso.</p>
-          <a class="btn" href="#projects">Vedi i progetti</a>
+          <h2><span data-i18n="hero.greeting">Ciao — io sono</span> <span id="hero-name">Marco</span></h2>
+          <p data-i18n="hero.description">Ingegnere quando serve, appassionato di tecnologia e musica quando posso.</p>
+          <a class="btn" href="#projects" data-i18n="hero.button">Vedi i progetti</a>
         </div>
-        <img class="hero-image" src="assets/profile_picture.jpg" alt="Foto" />
+        <img class="hero-image" src="assets/profile_picture.jpg" alt="Foto di Marco" data-i18n-alt="hero.imageAlt" />
       </div>
     </section>
 
     <section id="about" class="container about">
-      <h3>Chi sono</h3>
-        <p>
+      <h3 data-i18n="about.title">Chi sono</h3>
+        <p data-i18n="about.paragraph1">
             Sono nato il 14 Agosto 1996 in provincia di Venezia, pesavo 2.45kg e sembravo un cinesino (a volte mi viene il dubbio di essere stato adottato).
             Appassionato di tecnologia sin da bambino, passavo i pomeriggi a sfogliare l'enciclopedia dei nonni e disegnare motori
             (per il resto ero un bambino normale, giuro).
         </p>
-        <p>
+        <p data-i18n="about.paragraph2">
             Seguendo l'innata indole nerd, ho frequentato l'istituto tecnico industriale 
             Francesco Severi (Padova) con indirizzo Automazione. Lì ho scoperto l'affascinante mondo dei controlli automatici e ho scoperto che 
             studiare può anche non essere una tortura (grazie prof. Pollero). In quegli anni (tra un flash di ROM del cellulare e l'altro) ho iniziato a 
@@ -64,59 +71,54 @@
             Terminate le superiori ho deciso di proseguire gli studi presso l'Università degli Studi 
             di Padova, iniziando con Ingegneria dell'Informazione per poi specializzarmi in Ingegneria dell'Automazione.
         </p>
-        <p>
+        <p data-i18n="about.paragraph3">
             Dopo la laurea (2023) ho iniziato subito a lavorare in Leonardo come Software Engineer Consultant. In quell'esperienza ho
             imparato le basi della programmazione in C/C++, del design di interfacce utente con qt e dello sviluppo in ambiente Linux.
             Tuttavia, ho capito presto che la programmazione pura non era la mia strada, e ho quindi deciso di tornare alla mia amata teoria del controllo
             in Whirlpool (ora Beko Europe), dove ricopro il ruolo di R&D Electrical Engineer con specializzazione in controlli automatici.
         </p>
       <ul class="skills">
-        <li>Control systems</li>
-        <li>Machine learning</li>
-        <li>Acoustics & sound</li>
+        <li data-i18n="skills.control">Control systems</li>
+        <li data-i18n="skills.machineLearning">Machine learning</li>
+        <li data-i18n="skills.acoustics">Acoustics &amp; sound</li>
       </ul>
     </section>
 
     <section id="projects" class="container projects">
-      <h3>Progetti</h3>
+      <h3 data-i18n="projects.title">Progetti</h3>
       <div class="grid">
         <article class="card">
-          <img src="assets/mkd_logo.jpg" alt="Project 1" />
+          <img src="assets/mkd_logo.jpg" alt="Logo M.K.D. Music" data-i18n-alt="project.music.alt" />
           <h4>M.K.D. Music</h4>
-          <p>A music project with a friend, the perfect soundtrack to scroll my website :)</p>
-          <p><a href="https://open.spotify.com/album/6JwOXI1zGsZtdx1lNCGWND?si=K7gSjFP6RfWzYpAy2ADxXw">Spotify</a></p>
+          <p data-i18n="project.music.description">Un progetto musicale con un amico: la colonna sonora perfetta per visitare il mio sito :)</p>
+          <p><a href="https://open.spotify.com/album/6JwOXI1zGsZtdx1lNCGWND?si=K7gSjFP6RfWzYpAy2ADxXw" data-i18n="project.music.link">Ascolta su Spotify</a></p>
         </article>
 
         <article class="card">
-          <h4>Project 2</h4>
-          <p>Short description of project 2.</p>
-          <p><a href="#">Repo</a></p>
-        </article>
-
-        <article class="card">
-          <h4>Project 3</h4>
-          <p>Short description of project 3.</p>
-          <p><a href="#">Repo</a></p>
+          <img class="project-logo" src="assets/mybookshelf-icon.svg" alt="Logo MyBookshelf" data-i18n-alt="project.bookshelf.alt" />
+          <h4>MyBookshelf</h4>
+          <p data-i18n="project.bookshelf.description">Un progetto per organizzare e tenere traccia della propria libreria personale.</p>
+          <p><a href="https://github.com/marcodona-96/MyBookshelf" target="_blank" rel="noopener noreferrer" data-i18n="project.bookshelf.link">Vedi il repository su GitHub</a></p>
         </article>
       </div>
     </section>
 
     <section id="contact" class="container contact">
-      <h3>Contatti</h3>
+      <h3 data-i18n="contact.title">Contatti</h3>
       <form id="contact-form">
         <label>
-          Nome
+          <span data-i18n="contact.name">Nome</span>
           <input name="name" required />
         </label>
         <label>
-          Email
+          <span data-i18n="contact.email">Email</span>
           <input name="email" type="email" required />
         </label>
         <label>
-          Messaggio
+          <span data-i18n="contact.message">Messaggio</span>
           <textarea name="message" rows="5" required></textarea>
         </label>
-        <button type="submit" class="btn">Invia</button>
+        <button type="submit" class="btn" data-i18n="contact.submit">Invia</button>
         <p id="form-status" class="form-status" aria-live="polite"></p>
       </form>
     </section>
@@ -124,7 +126,7 @@
 
   <footer class="site-footer">
     <div class="container">
-      <p>&copy; <span id="year"></span> MARCO DONÀ — Built with ♥</p>
+      <p>&copy; <span id="year"></span> MARCO DONÀ — <span data-i18n="footer">Realizzato con ♥</span></p>
     </div>
   </footer>
 </body>

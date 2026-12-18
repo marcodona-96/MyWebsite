@@ -28,10 +28,12 @@ body{
 .skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;background:#fff;padding:.5rem;border:1px solid #ccc;z-index:1000}
 
 .site-header{border-bottom:1px solid #eee;background:#fafafa}
-.header-inner{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.7rem 1rem}
 .brand{display:flex;gap:.8rem;align-items:center}
 .avatar{width:56px;height:56px;border-radius:50%;object-fit:cover}
 .tagline{margin:0;font-size:.9rem;color:var(--muted)}
+.language-picker{display:flex;align-items:center;gap:.4rem;font-size:.9rem}
+.language-picker select{padding:.35rem;border:1px solid #ddd;border-radius:6px;background:#fff;color:var(--text)}
 
 .nav-toggle{display:none;background:none;border:0;font-size:1.4rem}
 .site-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:1rem}
@@ -50,13 +52,15 @@ body{
 .skills{display:flex;gap:.5rem;padding:0;margin:.5rem 0 0 0}
 .skills li{list-style:none;background:#f6f8ff;padding:.3rem .6rem;border-radius:999px;font-size:.9rem}
 
-.projects .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:1rem}
+.projects .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1rem;margin-top:1rem}
 .card{background:#fff;border:1px solid #eee;padding:1rem;border-radius:var(--radius)}
 .card img{width:100%;height:140px;object-fit:cover;border-radius:8px}
+.card img.project-logo{display:block;width:140px;height:140px;margin:0 auto;object-fit:contain}
 
 /* Contact */
 .contact label{display:block;margin-bottom:.6rem}
 .contact input, .contact textarea{width:100%;padding:.6rem;border:1px solid #ddd;border-radius:8px}
+.contact button:disabled{opacity:.7;cursor:wait}
 .form-status{margin-top:.6rem;color:var(--muted)}
 
 .site-footer{border-top:1px solid #eee;padding:1rem 0;text-align:center;color:var(--muted)}
@@ -72,7 +76,7 @@ body{
   .site-nav{display:none}
   .nav-toggle{display:block}
   .projects .grid{grid-template-columns:1fr}
-  .header-inner{gap:.5rem}
+  .header-inner{gap:.5rem;flex-wrap:wrap}
   .site-nav.open{display:block;position:absolute;right:1rem;top:70px;background:#fff;border:1px solid #eee;padding:.7rem;border-radius:8px}
   .site-nav.open ul{flex-direction:column}
 }
