@@ -36,6 +36,7 @@ const translations = {
     'status.sending': 'Invio in corso...',
     'status.success': 'Grazie! Messaggio inviato.',
     'status.error': 'Non è stato possibile inviare il messaggio. Riprova o scrivi a donamarco15@gmail.com.',
+    'status.timeout': 'Il servizio non ha risposto in tempo: non è possibile confermare l’invio. Controlla prima di riprovare o scrivi a donamarco15@gmail.com.',
   },
   en: {
     skip: 'Skip to content',
@@ -74,6 +75,7 @@ const translations = {
     'status.sending': 'Sending...',
     'status.success': 'Thank you! Your message has been sent.',
     'status.error': 'Your message could not be sent. Please try again or email donamarco15@gmail.com.',
+    'status.timeout': 'The service did not respond in time, so delivery could not be confirmed. Check before retrying or email donamarco15@gmail.com.',
   },
 };
 
@@ -128,11 +130,14 @@ document.addEventListener('DOMContentLoaded', () => {
     setStatus('status.sending');
     submitButton.disabled = true;
 
-    const formData = new FormData(form);
-    const payload = Object.fromEntries(formData.entries());
-    payload._subject = 'New message from Marco Donà’s portfolio';
-
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 20000);
     try {
+      const formData = new FormData(form);
+      const payload = Object.fromEntries(formData.entries());
+      payload._subject = 'New message from Marco Donà’s portfolio';
+      payload._url = window.location.origin + window.location.pathname;
+
       const response = await fetch('https://formsubmit.co/ajax/donamarco15@gmail.com', {
         method: 'POST',
         headers: {
@@ -140,6 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
 
       const result = await response.json();
@@ -151,8 +157,9 @@ document.addEventListener('DOMContentLoaded', () => {
       setStatus('status.success');
     } catch (error) {
       console.error('Contact form submission failed:', error);
-      setStatus('status.error');
+      setStatus(controller.signal.aborted ? 'status.timeout' : 'status.error');
     } finally {
+      clearTimeout(timeout);
       submitButton.disabled = false;
     }
   });
